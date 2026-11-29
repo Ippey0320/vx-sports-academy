@@ -67,7 +67,7 @@ PAGES = {
    ('VX GYMはいつ、どこにオープンしますか？', '東京・西麻布に2027年2月オープン予定です。現在、LINEで先行予約を受け付けています。'),
    ('どんな人が対象ですか？', 'サッカー、野球、バスケ、陸上など競技を問わず、運動能力を伸ばしたいキッズから、アスリートを目指す選手まで、年齢を問わず対象です。クラスは年代別のグループで、定員8人・指導者1人です。'),
    ('何を計測しますか？', 'パワー出力（W）、ジャンプ（cm）、スピード（秒）を毎回計測し、入会時からの伸びをグラフで記録します。'),
-   ('料金はいくらですか？', '月額（税込）で、週1回（月4回）¥17,800、週2回（月8回）¥28,000です。月1回のマンツーマンと測定結果のフィードバックがつく「エリート」は＋¥15,000で追加できます。'),
+   ('料金はいくらですか？', '月額（税込）で、週1回（月4回）¥17,800、週2回（月8回）¥28,000、エリート（月8回＋40分マンツーマン月1回）¥36,800、プロ（月8回＋40分マンツーマン月2回）¥44,000です。回数券はグループ1回 ¥5,300、マンツーマンは40分 ¥8,800です。'),
    ('先行予約に料金はかかりますか？', 'かかりません。先行予約は、オープン日・料金・体験会のご案内を優先してお送りするための登録です。'),
   ],
   extra=lambda: [{
@@ -76,7 +76,7 @@ PAGES = {
    'description': '東京・西麻布に2027年2月オープン予定。競技を問わず、パワー・ジャンプ・スピードを毎回計測して、年齢を問わずキッズからアスリートを目指す選手までの運動能力を伸ばすジム。年代別グループクラス（定員8人・指導者1人）。',
    'areaServed': {'@type': 'Place', 'name': '東京都港区西麻布'},
    'audience': {'@type': 'PeopleAudience', 'audienceType': 'キッズからアスリートを目指す選手まで（年齢不問）'},
-   'offers': [JPY(17800, '週1回（月4回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(28000, '週2回（月8回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(15000, 'エリート（追加・月額）', {'availability': 'https://schema.org/PreOrder'})],
+   'offers': [JPY(17800, '週1回（月4回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(28000, '週2回（月8回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(36800, 'エリート（月8回＋40分マンツーマン月1回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(44000, 'プロ（月8回＋40分マンツーマン月2回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(5300, '回数券（グループ1回）', {'availability': 'https://schema.org/PreOrder'}), JPY(8800, 'マンツーマン40分', {'availability': 'https://schema.org/PreOrder'})],
   }]),
  'soccer': dict(
   path='soccer.html', title='U-12・U-9の新しいサッカーチーム｜VX SOCCER メンバー募集',
@@ -187,7 +187,7 @@ TR = {
  'サッカー、野球、バスケ、陸上など競技を問わず、運動能力を伸ばしたいキッズから、アスリートを目指す選手まで、年齢を問わず対象です。クラスは年代別のグループで、定員8人・指導者1人です。': ('Anyone, at any age, from kids to players aiming to become athletes, whatever the sport: football, baseball, basketball, track and more. Classes are grouped by age, up to 8 per coach.', '不限年龄，面向从儿童到立志成为运动员的选手，不限项目：足球、棒球、篮球、田径等。按年龄分组上课，每班最多8人、1名教练。'),
  '何を計測しますか？': ('What do you measure?', '测量哪些项目？'),
  'パワー出力（W）、ジャンプ（cm）、スピード（秒）を毎回計測し、入会時からの伸びをグラフで記録します。': ('Power output (W), jump (cm) and speed (s), every session, with progress since joining recorded on a graph.', '每次测量爆发力（W）、跳跃（cm）、速度（秒），并用图表记录入会以来的成长。'),
- '月額（税込）で、週1回（月4回）¥17,800、週2回（月8回）¥28,000です。月1回のマンツーマンと測定結果のフィードバックがつく「エリート」は＋¥15,000で追加できます。': ('Monthly, incl. tax: once a week (4/month) ¥17,800; twice a week (8/month) ¥28,000. Add "Elite" (a monthly one-on-one plus feedback on results) for +¥15,000.', '月费（含税）：每周1次（每月4次）¥17,800；每周2次（每月8次）¥28,000。可追加「精英」（每月1次一对一＋测量结果反馈）+¥15,000。'),
+ '月額（税込）で、週1回（月4回）¥17,800、週2回（月8回）¥28,000、エリート（月8回＋40分マンツーマン月1回）¥36,800、プロ（月8回＋40分マンツーマン月2回）¥44,000です。回数券はグループ1回 ¥5,300、マンツーマンは40分 ¥8,800です。': ('Monthly, incl. tax: once a week (4/month) ¥17,800; twice a week (8/month) ¥28,000; Elite (8/month + one 40-min 1-on-1) ¥36,800; Pro (8/month + two 40-min 1-on-1s) ¥44,000. Single group class ¥5,300; 40-min 1-on-1 ¥8,800.', '月费（含税）：每周1次（每月4次）¥17,800；每周2次（每月8次）¥28,000；精英（每月8次＋40分钟一对一1次）¥36,800；专业（每月8次＋40分钟一对一2次）¥44,000。团体课单次 ¥5,300，一对一40分钟 ¥8,800。'),
  '先行予約に料金はかかりますか？': ('Does early registration cost anything?', '预约登记需要付费吗？'),
  'かかりません。先行予約は、オープン日・料金・体験会のご案内を優先してお送りするための登録です。': ('No. It simply puts you first in line for news on the opening date, prices and trial sessions.', '不需要。预约登记只是为了优先向您发送开业日期、费用和体验会的信息。'),
  # soccer
