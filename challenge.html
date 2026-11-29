@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VX 反応速度チャレンジ｜VX GYM</title>
+<meta name="description" content="画面のどこかに出る光る点を、見つけた瞬間にタップ。反応の速さを測って、学年の目安と比べよう。東京・西麻布 VX GYM（7歳からプロまで）。">
+<link rel="canonical" href="https://vx-sports.com/challenge.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VX 反応速度チャレンジ｜光る点を見つけてタップ">
+<meta property="og:description" content="反応の速さを5回測って、学年の目安とくらべよう。東京・西麻布 VX GYM（7歳からプロまで）。">
+<meta property="og:url" content="https://vx-sports.com/challenge.html">
+<meta property="og:image" content="https://vx-sports.com/assets/og-challenge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#0b0b0c;--ink2:#18181a;--line:#2e2e32;--sub:#b9b9bf;--neon:#d4ff2a;--red:#ff4d4d;
+--display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+.en{font-family:var(--display);font-stretch:125%;letter-spacing:.28em;text-transform:uppercase}
+main{min-height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:baseline;gap:10px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+header b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:26px;letter-spacing:.04em}
+header span{font-size:11px;color:var(--sub)}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex}
+.kick{margin:34px 0 10px;color:var(--neon);font-size:12px}
+h1{font-size:34px;line-height:1.3;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.lead{color:var(--sub);font-size:15px;line-height:1.85;margin:0 0 26px}
+label.g{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+select{width:100%;font:inherit;font-size:17px;color:#fff;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px;appearance:none}
+.btn{display:block;width:100%;border:0;border-radius:14px;min-height:56px;padding:15px 12px;font:700 17px/1.5 var(--body);background:var(--neon);color:#0a0a0b;text-align:center;text-decoration:none;cursor:pointer;margin-top:14px}
+.btn.o{background:none;border:1px solid #3a3a3e;color:#fff}
+.btn.line{background:#06c755;color:#fff}
+.spacer{flex:1}
+.note{font-size:11px;color:#77777d;margin-top:18px;line-height:1.7}
+/* game */
+#pad{flex:1;margin:18px -22px 0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;transition:background .05s;background:var(--ink2);text-align:center;padding:20px}
+#pad.wait{background:#141416}
+#pad{position:relative;overflow:hidden}
+#pad.go{background:#141416}
+.tgt{position:absolute;border-radius:50%;background:var(--neon);box-shadow:0 0 24px rgba(212,255,42,.8),0 0 0 6px rgba(212,255,42,.18);transform:translate(-50%,-50%)}
+#pad.go .big,#pad.go .msg,#pad.go .sm,#pad.go .dots{visibility:hidden}
+#pad.foul{background:#2a0f0f}
+#pad .big{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:64px;letter-spacing:.02em;line-height:1}
+#pad .msg{font-size:17px;margin-top:14px;font-weight:700}
+#pad .sm{font-size:13px;margin-top:8px;opacity:.75}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
+.dots i.d{background:var(--neon)}
+/* result */
+.score{margin:30px 0 6px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:84px;line-height:1;color:var(--neon)}
+.score small{font-size:24px;margin-left:6px;color:#fff}
+.rank{font-size:22px;font-weight:700;margin:12px 0 6px}
+.cmp{color:var(--sub);font-size:14px;line-height:1.8}
+.bar{position:relative;height:10px;border-radius:5px;background:var(--line);margin:22px 0 8px}
+.bar i{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px}
+.bar .me{background:var(--neon)}
+.bar .ref{background:#fff;opacity:.6}
+.legend{display:flex;justify-content:space-between;font-size:11px;color:#77777d}
+.tries{display:flex;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
+.tries span{font-family:var(--display);font-size:13px;background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.hook{margin-top:26px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--ink2)}
+.hook b{display:block;font-size:17px;margin-bottom:6px}
+.hook p{margin:0;color:var(--sub);font-size:14px;line-height:1.8}
+.reg{margin-top:22px;padding:18px;border:1px solid var(--neon);border-radius:16px}
+.reg b{display:block;font-size:17px;margin-bottom:4px}
+.reg p{margin:0 0 12px;color:var(--sub);font-size:13px;line-height:1.7}
+input.nick{width:100%;font:inherit;font-size:18px;color:#fff;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.regmsg{margin-top:12px;font-weight:700;font-size:16px;color:var(--neon)}
+.regmsg.err{color:var(--red)}
+.seg{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--ink2);color:#fff;border-radius:999px;font:600 14px var(--body);cursor:pointer}
+.seg button.on{background:var(--neon);color:#0a0a0b;border-color:var(--neon)}
+ol.rk{list-style:none;padding:0;margin:8px 0 0}
+ol.rk li{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
+ol.rk .no{width:34px;font-family:var(--display);font-weight:800;font-size:20px;color:var(--sub);text-align:center}
+ol.rk li:nth-child(1) .no{color:var(--neon)}ol.rk li:nth-child(2) .no,ol.rk li:nth-child(3) .no{color:#fff}
+ol.rk .nm{flex:1;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.rk .nm small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+ol.rk .ms{font-family:var(--display);font-weight:800;font-size:20px}
+ol.rk li.me{background:rgba(212,255,42,.08)}
+.empty{color:var(--sub);text-align:center;padding:30px 0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><a href="gym.html" style="color:inherit;text-decoration:none"><b>VX</b></a><span class="en">Reaction Challenge</span></header>
+
+<section class="screen on" id="sIntro">
+  <p class="kick en">Speed Test</p>
+  <h1 style="font-size:30px">「見えてたのに、<br>間に合わない。」<br>その差は、<br>目と反応で決まる。</h1>
+  <p class="lead">画面のどこかに<b style="color:var(--neon)">光る点</b>が出ます。見つけた瞬間に、その点をタップ。1か所を見つめず、画面ぜんたいを見るのがコツ。5回測って、平均の速さを出します。</p>
+  <label class="g" for="grade">学年をえらぶ</label>
+  <select id="grade">
+    <option value="1">小学1年生</option><option value="2">小学2年生</option><option value="3" selected>小学3年生</option>
+    <option value="4">小学4年生</option><option value="5">小学5年生</option><option value="6">小学6年生</option>
+    <option value="7">中学生</option><option value="8">高校生以上</option>
+  </select>
+  <div class="spacer"></div>
+  <button class="btn" id="start">スタート</button>
+  <button class="btn o" id="toRank">ランキングを見る</button>
+  <p class="note">※ 点が出る前にタップするとフライング、点の外をタップすると「はずれ」でやり直し。回を追うごとに点が小さくなります。</p>
+</section>
+
+<section class="screen" id="sGame">
+  <div id="pad" class="wait"><div class="big" id="pBig">READY</div><div class="msg" id="pMsg">画面をタップしてスタート</div><div class="sm" id="pSm"></div><div class="dots" id="dots"></div></div>
+</section>
+
+<section class="screen" id="sResult">
+  <p class="kick en">Your Reaction</p>
+  <div class="score" id="rScore">—<small>ms</small></div>
+  <div class="rank" id="rRank"></div>
+  <div class="cmp" id="rCmp"></div>
+  <div class="bar" id="rBar"><i class="ref" id="bRef"></i><i class="me" id="bMe"></i></div>
+  <div class="legend"><span>速い 300ms</span><span>白＝学年の目安</span><span>1000ms</span></div>
+  <div class="tries" id="rTries"></div>
+  <div class="reg" id="regBox">
+    <b>ランキングに名前をのせる</b>
+    <p>ニックネームでOK。本名や学校名は入れないでね。</p>
+    <input class="nick" id="nick" maxlength="12" placeholder="例：そら" autocomplete="off">
+    <button class="btn" id="reg">ランキングに登録する</button>
+    <div class="regmsg" id="regMsg"></div>
+  </div>
+  <button class="btn" id="save">結果カードを保存する（ストーリーズ用）</button>
+  <button class="btn o" id="again">もう一度やる</button>
+  <button class="btn o" id="toRank2">ランキングを見る</button>
+  <div class="hook">
+    <b>本気で測るなら、VX GYMで。</b>
+    <p>東京・西麻布。7歳からプロまで。スピード・パワー・ジャンプを毎回計測して、伸びをグラフで記録します。2027年2月オープン予定。</p>
+    <a class="btn line" href="https://lin.ee/uKvQIEB" target="_blank" rel="noopener">LINEで先行予約する（無料）</a>
+  </div>
+  <p class="note">※ 学年の目安は、画面タップでの反応時間のおおよその値です（端末や持ち方で変わります）。</p>
+</section>
+<section class="screen" id="sRank">
+  <p class="kick en">Ranking</p>
+  <h1 style="font-size:28px">反応速度ランキング</h1>
+  <div class="seg" id="segP"><button data-p="week" class="on">今週</button><button data-p="all">これまで</button></div>
+  <select id="rkGrade"><option value="0">全学年</option><option value="1">小学1年生</option><option value="2">小学2年生</option><option value="3">小学3年生</option><option value="4">小学4年生</option><option value="5">小学5年生</option><option value="6">小学6年生</option><option value="7">中学生</option><option value="8">高校生以上</option></select>
+  <ol class="rk" id="rkList"><li class="empty">読み込み中…</li></ol>
+  <button class="btn" id="rkPlay">チャレンジする</button>
+  <a class="btn line" href="https://lin.ee/uKvQIEB" target="_blank" rel="noopener">本気で測るなら VX GYM｜LINEで先行予約（無料）</a>
+  <p class="note">※ 同じ名前・学年は、いちばん速い記録だけをのせています。ふさわしくない名前は運営が非表示にします。</p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const GRADES={1:'小学1年生',2:'小学2年生',3:'小学3年生',4:'小学4年生',5:'小学5年生',6:'小学6年生',7:'中学生',8:'高校生以上'};
+const REF={1:760,2:720,3:680,4:640,5:610,6:580,7:540,8:500}; // 目安（仮）：光る点を見つけてタップするまで
+const N=5;
+let st='idle',t0=0,timer=null,times=[],grade=3;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function dots(){$('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<times.length?'d':''}"></i>`).join('')}
+function pad(cls,big,msg,sm){const p=$('pad');p.className=cls;$('pBig').textContent=big;$('pMsg').textContent=msg;$('pSm').textContent=sm||'';dots()}
+
+$('start').onclick=()=>{grade=+$('grade').value;times=[];st='idle';clearTgt();show('sGame');pad('wait','READY','画面をタップしてスタート',`${GRADES[grade]}・${N}回`)};
+$('again').onclick=()=>{show('sIntro')};
+
+const SIZES=[96,84,72,62,54]; // 回を追うごとに小さく
+function clearTgt(){const t=document.querySelector('.tgt');t&&t.remove()}
+function arm(){
+  clearTgt();st='armed';pad('wait','WAIT','光る点を見つけたらタップ','画面ぜんたいを見て');
+  timer=setTimeout(()=>{
+    const p=$('pad'),w=p.clientWidth,h=p.clientHeight,sz=SIZES[Math.min(times.length,SIZES.length-1)],m=sz/2+14;
+    const x=m+Math.random()*(w-2*m),y=m+Math.random()*(h-2*m);
+    pad('go','','','');const d=document.createElement('div');d.className='tgt';d.style.cssText=`width:${sz}px;height:${sz}px;left:${x}px;top:${y}px`;p.appendChild(d);
+    st='go';t0=performance.now();
+  },1000+Math.random()*2200);
+}
+$('pad').addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  if(st==='idle'||st==='shown'){arm();return}
+  if(st==='armed'){clearTimeout(timer);clearTgt();st='shown';pad('foul','早い！','フライング。もう一度','タップで再開');return}
+  if(st==='go'){
+    const hit=e.target.closest&&e.target.closest('.tgt');
+    if(!hit){clearTgt();st='shown';pad('foul','はずれ','点をよく見て、もう一度','タップで再開');return}
+    const ms=Math.round(performance.now()-t0);clearTgt();times.push(ms);st='shown';
+    if(times.length>=N){pad('wait',ms+'ms','おつかれさま！','');setTimeout(result,700);st='done';return}
+    pad('wait',ms+'ms',`あと${N-times.length}回`,'タップで次へ');
+  }
+});
+
+function result(){
+  const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length),ref=REF[grade];
+  const r=avg/ref;
+  const rank=r<=.82?'学年トップクラスの反応':r<=.95?'学年の目安より速い':r<=1.08?'学年の目安くらい':'伸びしろ、たっぷり';
+  const diff=ref-avg;
+  $('rScore').innerHTML=`${avg}<small>ms</small>`;
+  $('rRank').textContent=rank;
+  $('rCmp').textContent=`${GRADES[grade]}の目安 ${ref}ms より ${Math.abs(diff)}ms ${diff>=0?'速い':'ゆっくり'}`;
+  const pos=v=>Math.max(0,Math.min(100,(v-300)/(1000-300)*100));
+  $('bMe').style.left=`calc(${pos(avg)}% - 2px)`;$('bRef').style.left=`calc(${pos(ref)}% - 2px)`;
+  $('rTries').innerHTML=times.map((t,i)=>`<span>${i+1}回目 ${t}ms</span>`).join('');
+  window._res={avg,ref,rank,grade:GRADES[grade]};
+  $('reg').disabled=false;$('regMsg').textContent='';
+  show('sResult');
+}
+
+// 結果カード（1080×1920）
+async function card(){
+  const {avg,ref,rank,grade}=window._res;
+  try{await document.fonts.ready}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const D='"Archivo","Helvetica Neue",Arial,sans-serif',J='"Noto Sans JP","Hiragino Sans",sans-serif',NEON='#d4ff2a';
+  g.fillStyle='#0b0b0c';g.fillRect(0,0,1080,1920);
+  // 斜めのネオンライン
+  g.save();g.globalAlpha=.08;g.strokeStyle=NEON;g.lineWidth=2;for(let i=-1920;i<1080;i+=60){g.beginPath();g.moveTo(i,1920);g.lineTo(i+1920,0);g.stroke()}g.restore();
+  g.fillStyle='#fff';g.font=`800 120px ${D}`;g.fillText('VX',90,230);
+  g.fillStyle='#b9b9bf';g.font=`500 34px ${D}`;g.fillText('R E A C T I O N   C H A L L E N G E',90,300);
+  g.beginPath();g.arc(940,190,38,0,Math.PI*2);g.fillStyle=NEON;g.shadowColor=NEON;g.shadowBlur=40;g.fill();g.shadowBlur=0;
+  g.fillStyle='#2e2e32';g.fillRect(90,350,900,2);
+  g.fillStyle='#fff';g.font=`700 48px ${J}`;g.fillText(grade,90,520);
+  g.fillStyle=NEON;g.font=`800 300px ${D}`;const w=g.measureText(String(avg)).width;g.fillText(String(avg),80,860);
+  g.fillStyle='#fff';g.font=`700 80px ${D}`;g.fillText('ms',100+w,860);
+  g.fillStyle='#fff';g.font=`700 64px ${J}`;g.fillText(rank,90,1010);
+  g.fillStyle='#b9b9bf';g.font=`500 40px ${J}`;g.fillText(`学年の目安 ${ref}ms（※目安）`,90,1090);
+  // バー
+  const pos=v=>90+Math.max(0,Math.min(1,(v-300)/700))*900;
+  g.fillStyle='#2e2e32';g.fillRect(90,1160,900,16);
+  g.fillStyle='rgba(255,255,255,.6)';g.fillRect(pos(ref)-4,1144,8,48);
+  g.fillStyle=NEON;g.fillRect(pos(avg)-5,1136,10,64);
+  // 下部
+  g.fillStyle='#18181a';g.fillRect(60,1400,960,380);
+  g.fillStyle='#fff';g.font=`700 58px ${J}`;g.fillText('本気で測るなら、VX GYMで。',100,1500);
+  g.fillStyle='#b9b9bf';g.font=`500 40px ${J}`;g.fillText('東京・西麻布｜7歳からプロまで',100,1580);
+  g.fillText('2027年2月オープン予定',100,1640);
+  g.fillStyle=NEON;g.font=`700 40px ${J}`;g.fillText('LINE登録・質問は無料',100,1720);
+  g.fillStyle='#77777d';g.font=`500 30px ${D}`;g.fillText('vx-sports.com',90,1870);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('save').onclick=async()=>{
+  const b=await card();const f=new File([b],'vx-reaction.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'VX 反応速度チャレンジ'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vx-reaction.png';document.body.appendChild(a);a.click();a.remove();
+};
+
+// ---------- ランキング ----------
+const API='https://app.vx-sports.com/challenge/';
+let rkP='week',myName=(()=>{try{return localStorage.getItem('vx-nick')||''}catch(e){return ''}})();
+$('nick').value=myName;
+async function loadRank(){
+  const g=$('rkGrade').value;$('rkList').innerHTML='<li class="empty">読み込み中…</li>';
+  try{
+    const r=await (await fetch(`${API}ranking?grade=${g}&period=${rkP}`)).json();
+    $('rkList').innerHTML=r.rows.length?r.rows.map((x,i)=>`<li class="${x.name===myName&&+x.grade===+(window._res?REVG[window._res.grade]:0)?'me':''}"><span class="no">${i+1}</span><span class="nm">${esc(x.name)}${g==='0'?`<small>${GRADES[x.grade]}</small>`:''}</span><span class="ms">${x.ms}<small style="font-size:12px">ms</small></span></li>`).join(''):'<li class="empty">まだ記録がありません。1番乗りしよう！</li>';
+  }catch(e){$('rkList').innerHTML='<li class="empty">読み込めませんでした。時間をおいて開いてください。</li>'}
+}
+const REVG=Object.fromEntries(Object.entries(GRADES).map(([k,v])=>[v,+k]));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openRank(g){if(g)$('rkGrade').value=g;show('sRank');loadRank()}
+$('toRank').onclick=()=>openRank($('grade').value);
+$('toRank2').onclick=()=>openRank(String(grade));
+$('rkPlay').onclick=()=>show('sIntro');
+$('rkGrade').onchange=loadRank;
+$('segP').onclick=e=>{const b=e.target.closest('button');if(!b)return;rkP=b.dataset.p;[...$('segP').children].forEach(x=>x.classList.toggle('on',x===b));loadRank()};
+$('reg').onclick=async()=>{
+  const name=$('nick').value.trim(),m=$('regMsg');m.className='regmsg';
+  if(!name){m.className='regmsg err';m.textContent='ニックネームを入れてね';return}
+  $('reg').disabled=true;
+  try{
+    const r=await fetch(API+'score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,grade,tries:times})});
+    const j=await r.json();
+    if(!j.ok){m.className='regmsg err';m.textContent=j.error==='name'?'その名前は使えません。ほかのニックネームにしてね':j.error==='busy'?'少し時間をおいてから登録してね':'登録できませんでした';$('reg').disabled=false;return}
+    myName=name;try{localStorage.setItem('vx-nick',name)}catch(e){}
+    m.innerHTML=`${GRADES[grade]}で <span style="font-size:26px">${j.rank}位</span>（${j.total}人中）！<br><button class="btn o" style="margin-top:10px" onclick="openRank('${grade}')">ランキングを見る</button>`;
+  }catch(e){m.className='regmsg err';m.textContent='通信できませんでした。もう一度押してね';$('reg').disabled=false}
+};
+</script>
+</body>
+</html>
