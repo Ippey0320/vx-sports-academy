@@ -73,10 +73,10 @@ p.lead{font-family:'Noto Sans JP';font-weight:500;font-size:34px;line-height:1.7
 `;
 
 const page = (n, total, inner, { photo, pos, color, whole, note } = {}) => `
-${photo && whole ? `<img class="whole" src="${photo}">` : ''}${photo && !whole ? `<div class="photo" style="background-image:url(${photo});background-position:${pos || 'center'}${color || THEME === 'gym' ? ';filter:none' : ''}"></div><div class="shade"></div>` : ''}${note ? `<div style="position:absolute;right:72px;top:118px;z-index:6;font-family:'Noto Sans JP';font-size:22px;color:#e6e6ea;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:6px">${note}</div>` : ''}
+${photo && whole ? `<img class="whole" src="${photo}">` : ''}${photo && !whole ? `<div class="photo" style="background-image:url(${photo});background-position:${pos || 'center'}${color || THEME === 'gym' || THEME === 'apparel' ? ';filter:none' : ''}"></div><div class="shade"></div>` : ''}${note ? `<div style="position:absolute;right:72px;top:118px;z-index:6;font-family:'Noto Sans JP';font-size:22px;color:#e6e6ea;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:6px">${note}</div>` : ''}
 <div class="top"><img src="${LOGO}">${NOPAGE ? '' : `<span>${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`}</div>
 ${inner}
-<div class="foot">${THEME === 'gym' ? '<span>VX GYM｜NISHI-AZABU</span><span>@vx.gym.official</span>' : '<span>VX SPORTS ACADEMY</span><span>@vx_sports_academy</span>'}</div>`;
+${THEME === 'apparel' ? '<style>.bar{background:#fff!important}.cta{border-color:#fff!important}</style>' : ''}<div class="foot">${THEME === 'gym' ? '<span>VX GYM｜NISHI-AZABU</span><span>@vx.gym.official</span>' : THEME === 'apparel' ? '<span>THE PRO PERSPECTIVE.</span><span>@vx.apparel.official</span>' : '<span>VX SPORTS ACADEMY</span><span>@vx_sports_academy</span>'}</div>`;
 
 const CTA_LINE = '体験・入会は、プロフィールのLINEで<br>「体験」と送ってください。';
 
