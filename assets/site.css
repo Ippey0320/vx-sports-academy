@@ -722,3 +722,8 @@ a.product{color:inherit;text-decoration:none}
 .s10-dots li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 6px; height: 6px; border-radius: 50%; background: var(--neon); }
 .s10-dots-wrap { display: grid; gap: 18px; }
 .pd-dots li span { display: block; font-size: 13px; color: var(--sub-on-ink); margin-top: 2px; }
+
+/* ロゴ：VXを大きく、SPORTS ACADEMYは小さく下にそろえる（11/29 一平さん）。文字の幅はVXの幅に合わせる */
+.topbar .brand { flex-direction: column; align-items: center; justify-content: center; gap: 5px; line-height: 1; }
+.topbar .brand img { height: 25px !important; }
+.topbar .brand span { display: block !important; font-stretch: 100%; font-size: 6.4px !important; letter-spacing: .22em !important; margin-right: -.22em; opacity: .9; }
