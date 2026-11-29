@@ -26,13 +26,13 @@ JPY = lambda p, name, extra=None: dict({'@type': 'Offer', 'name': name, 'price':
 PAGES = {
  'index': dict(
   path='', title='VX SPORTS ACADEMY｜サッカーのパーソナル指導・キッズからアスリートまでのジム',
-  desc='VX SPORTS ACADEMYは、サッカーのパーソナル指導「VX PERSONAL」、年齢を問わず、キッズからアスリートを目指す選手までの運動能力を数字で伸ばす「VX GYM」（東京・西麻布／2027年1月オープン予定）、U-12・U-9のサッカーチーム「VX SOCCER」、アパレルブランド「VX APPAREL」を運営するスポーツアカデミーです。',
+  desc='VX SPORTS ACADEMYは、サッカーのパーソナル指導「VX PERSONAL」、年齢を問わず、キッズからアスリートを目指す選手までの運動能力を数字で伸ばす「VX GYM」（東京・西麻布／2027年2月オープン予定）、U-12・U-9のサッカーチーム「VX SOCCER」、アパレルブランド「VX APPAREL」を運営するスポーツアカデミーです。',
   og='プロの視点を、すべての選手に。サッカーのパーソナル指導・キッズ〜アスリート・サッカーチーム・ウェア。',
   name='ホーム',
   faq=[
    ('VX SPORTS ACADEMYとは何ですか？', 'サッカーの技術と、年齢を問わずキッズからアスリートを目指す選手までの運動能力を伸ばすスポーツアカデミーです。サッカーのパーソナル指導「VX PERSONAL」、キッズからアスリートまでのジム「VX GYM」、サッカーチーム「VX SOCCER」、アパレルブランド「VX APPAREL」の4つを運営しています。'),
    ('代表はどんな人ですか？', '代表のシノヅカイッペイは元プロサッカー選手（MF）です。U-18ロシア代表、スパルタク・モスクワ（ロシア）を経て、横浜F・マリノス、大宮アルディージャ、柏レイソル、アルビレックス新潟でプレーしました。Jリーグ通算95試合11ゴール9アシスト（J1・J2リーグ戦）です。'),
-   ('どこにありますか？', 'VX GYMは東京・西麻布に2027年1月オープン予定です。VX PERSONALは東京・神奈川・千葉・埼玉で対応しています。'),
+   ('どこにありますか？', 'VX GYMは東京・西麻布に2027年2月オープン予定です。VX PERSONALは東京・神奈川・千葉・埼玉で対応しています。'),
    ('今申し込めるサービスは？', 'VX PERSONAL（初回体験 ¥5,500・税込）は受付中です。VX GYMは先行予約、VX SOCCERはU-12・U-9のメンバーを募集中、VX APPARELは予約注文を受け付けています。'),
    ('スポンサー・協賛の依頼はどこからできますか？', 'LINE公式アカウント、またはInstagram（@vx_sports_academy）のDMからお送りください。'),
    ('問い合わせ方法は？', 'LINE公式アカウントから、メッセージでお問い合わせください。最新情報はInstagram（@vx_sports_academy）でもお知らせしています。'),
@@ -59,12 +59,12 @@ PAGES = {
    'offers': [JPY(5500, '初回体験（1回）'), JPY(16500, '本レッスン（1回・最低4回から）'), JPY(66000, '初月 1ヶ月契約（週1回）'), JPY(198000, '2ヶ月目以降 3ヶ月契約')],
   }]),
  'gym': dict(
-  path='gym.html', title='西麻布のキッズ・アスリートジム｜VX GYM（2027年1月オープン予定）',
-  desc='VX GYMは、東京・西麻布に2027年1月オープン予定の、年齢を問わず、キッズからアスリートを目指す選手まで通えるジムです。競技を問わず、パワー・ジャンプ・スピードを毎回計測して成長をグラフで記録。年代別グループクラス（定員8人）。月額 ¥17,800〜（税込）。LINEで先行予約受付中。',
-  og='お子さんの成長が、数字で見える。西麻布・2027年1月オープン予定。先行予約受付中。',
+  path='gym.html', title='西麻布のキッズ・アスリートジム｜VX GYM（2027年2月オープン予定）',
+  desc='VX GYMは、東京・西麻布に2027年2月オープン予定の、年齢を問わず、キッズからアスリートを目指す選手まで通えるジムです。競技を問わず、パワー・ジャンプ・スピードを毎回計測して成長をグラフで記録。年代別グループクラス（定員8人）。月額 ¥17,800〜（税込）。LINEで先行予約受付中。',
+  og='お子さんの成長が、数字で見える。西麻布・2027年2月オープン予定。先行予約受付中。',
   name='VX GYM',
   faq=[
-   ('VX GYMはいつ、どこにオープンしますか？', '東京・西麻布に2027年1月オープン予定です。現在、LINEで先行予約を受け付けています。'),
+   ('VX GYMはいつ、どこにオープンしますか？', '東京・西麻布に2027年2月オープン予定です。現在、LINEで先行予約を受け付けています。'),
    ('どんな人が対象ですか？', 'サッカー、野球、バスケ、陸上など競技を問わず、運動能力を伸ばしたいキッズから、アスリートを目指す選手まで、年齢を問わず対象です。クラスは年代別のグループで、定員8人・指導者1人です。'),
    ('何を計測しますか？', 'パワー出力（W）、ジャンプ（cm）、スピード（秒）を毎回計測し、入会時からの伸びをグラフで記録します。'),
    ('料金はいくらですか？', '月額（税込）で、週1回（月4回）¥17,800、週2回（月8回）¥28,000です。月1回のマンツーマンと測定結果のフィードバックがつく「エリート」は＋¥15,000で追加できます。'),
@@ -73,7 +73,7 @@ PAGES = {
   extra=lambda: [{
    '@type': 'Service', '@id': BASE + 'gym.html#service', 'name': 'VX GYM',
    'serviceType': 'キッズからアスリートまでのジム（年齢不問のアスレチックトレーニング）', 'provider': {'@id': BASE + '#org'},
-   'description': '東京・西麻布に2027年1月オープン予定。競技を問わず、パワー・ジャンプ・スピードを毎回計測して、年齢を問わずキッズからアスリートを目指す選手までの運動能力を伸ばすジム。年代別グループクラス（定員8人・指導者1人）。',
+   'description': '東京・西麻布に2027年2月オープン予定。競技を問わず、パワー・ジャンプ・スピードを毎回計測して、年齢を問わずキッズからアスリートを目指す選手までの運動能力を伸ばすジム。年代別グループクラス（定員8人・指導者1人）。',
    'areaServed': {'@type': 'Place', 'name': '東京都港区西麻布'},
    'audience': {'@type': 'PeopleAudience', 'audienceType': 'キッズからアスリートを目指す選手まで（年齢不問）'},
    'offers': [JPY(17800, '週1回（月4回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(28000, '週2回（月8回）月額', {'availability': 'https://schema.org/PreOrder'}), JPY(15000, 'エリート（追加・月額）', {'availability': 'https://schema.org/PreOrder'})],
@@ -154,7 +154,7 @@ TR = {
  '元プロ・専門コーチ陣が、身体能力とサッカーの技術を一人ひとりに合わせて指導します。':
    ('Former pros and specialist coaches tailor athletic and football training to each player.', '由前职业球员和专业教练根据每位学员的情况指导身体素质与足球技术。'),
  'VX PERSONAL｜サッカーのパーソナル指導（受付中）': ('VX PERSONAL | Personal football coaching (open)', 'VX PERSONAL｜足球私教指导（接受报名中）'),
- 'VX GYM｜キッズからアスリートまでのジム（東京・西麻布／2027年1月オープン予定）': ('VX GYM | Gym for kids to athletes, any age (Nishi-Azabu, Tokyo / opening Jan 2027)', 'VX GYM｜儿童到运动员健身房（不限年龄）（东京・西麻布／预计2027年1月开业）'),
+ 'VX GYM｜キッズからアスリートまでのジム（東京・西麻布／2027年2月オープン予定）': ('VX GYM | Gym for kids to athletes, any age (Nishi-Azabu, Tokyo / opening Jan 2027)', 'VX GYM｜儿童到运动员健身房（不限年龄）（东京・西麻布／预计2027年2月开业）'),
  'VX SOCCER｜U-12・U-9の新しいサッカーチーム（メンバー募集中）': ('VX SOCCER | New U-12・U-9 football team (recruiting)', 'VX SOCCER｜全新U-12・U-9足球队（招募中）'),
  'VX APPAREL｜普段着にもなるアパレル（予約受付中）': ('VX APPAREL | Everyday apparel (pre-orders open)', 'VX APPAREL｜日常服饰（接受预订中）'),
  # index
@@ -162,7 +162,7 @@ TR = {
  'サッカーの技術と、年齢を問わずキッズからアスリートを目指す選手までの運動能力を伸ばすスポーツアカデミーです。サッカーのパーソナル指導「VX PERSONAL」、キッズからアスリートまでのジム「VX GYM」、サッカーチーム「VX SOCCER」、アパレルブランド「VX APPAREL」の4つを運営しています。':
    ('A sports academy that develops football skill and athletic ability for every age, from kids to aspiring athletes. We run four services: VX PERSONAL (personal football coaching), VX GYM (gym for kids to athletes, any age), VX SOCCER (football team) and VX APPAREL (apparel brand).', '一所提升足球技术及不限年龄、从儿童到立志成为运动员的选手的运动能力的体育学院，运营足球私教「VX PERSONAL」、儿童到运动员健身房（不限年龄）「VX GYM」、足球队「VX SOCCER」和服饰品牌「VX APPAREL」四项服务。'),
  'どこにありますか？': ('Where are you located?', '在哪里？'),
- 'VX GYMは東京・西麻布に2027年1月オープン予定です。VX PERSONALは東京・神奈川・千葉・埼玉で対応しています。': ('VX GYM opens in Nishi-Azabu, Tokyo in January 2027. VX PERSONAL is available in Tokyo, Kanagawa, Chiba and Saitama.', 'VX GYM预计于2027年1月在东京西麻布开业。VX PERSONAL可在东京、神奈川、千叶、埼玉提供服务。'),
+ 'VX GYMは東京・西麻布に2027年2月オープン予定です。VX PERSONALは東京・神奈川・千葉・埼玉で対応しています。': ('VX GYM opens in Nishi-Azabu, Tokyo in February 2027. VX PERSONAL is available in Tokyo, Kanagawa, Chiba and Saitama.', 'VX GYM预计于2027年2月在东京西麻布开业。VX PERSONAL可在东京、神奈川、千叶、埼玉提供服务。'),
  '今申し込めるサービスは？': ('What can I sign up for now?', '现在可以报名哪些服务？'),
  'VX PERSONAL（初回体験 ¥5,500・税込）は受付中です。VX GYMは先行予約、VX SOCCERはU-12・U-9のメンバーを募集中、VX APPARELは予約注文を受け付けています。': ('VX PERSONAL is open (trial session ¥5,500 incl. tax). VX GYM is taking early registrations, VX SOCCER is recruiting U-12 and U-9 players, and VX APPAREL is taking pre-orders.', 'VX PERSONAL正在接受报名（首次体验 ¥5,500，含税）。VX GYM接受预约登记，VX SOCCER正在招募U-12・U-9成员，VX APPAREL接受预订。'),
  '問い合わせ方法は？': ('How do I contact you?', '如何咨询？'),
@@ -182,7 +182,7 @@ TR = {
  'LINE公式アカウントから初回体験をお申し込みください。': ('Book a trial session through our official LINE account.', '请通过LINE官方账号报名首次体验。'),
  # gym
  'VX GYMはいつ、どこにオープンしますか？': ('When and where does VX GYM open?', 'VX GYM何时在哪里开业？'),
- '東京・西麻布に2027年1月オープン予定です。現在、LINEで先行予約を受け付けています。': ('In Nishi-Azabu, Tokyo, planned for January 2027. Early registration is open on LINE.', '预计2027年1月在东京西麻布开业。目前正在通过LINE接受预约登记。'),
+ '東京・西麻布に2027年2月オープン予定です。現在、LINEで先行予約を受け付けています。': ('In Nishi-Azabu, Tokyo, planned for February 2027. Early registration is open on LINE.', '预计2027年2月在东京西麻布开业。目前正在通过LINE接受预约登记。'),
  'どんな人が対象ですか？': ('Who is it for?', '面向哪些人？'),
  'サッカー、野球、バスケ、陸上など競技を問わず、運動能力を伸ばしたいキッズから、アスリートを目指す選手まで、年齢を問わず対象です。クラスは年代別のグループで、定員8人・指導者1人です。': ('Anyone, at any age, from kids to players aiming to become athletes, whatever the sport: football, baseball, basketball, track and more. Classes are grouped by age, up to 8 per coach.', '不限年龄，面向从儿童到立志成为运动员的选手，不限项目：足球、棒球、篮球、田径等。按年龄分组上课，每班最多8人、1名教练。'),
  '何を計測しますか？': ('What do you measure?', '测量哪些项目？'),
@@ -273,7 +273,7 @@ ABOUT = '''  <section class="band on-ink about" id="about" style="border-top:1px
       <p class="about-lead">元プロ・専門コーチ陣が、身体能力とサッカーの技術を一人ひとりに合わせて指導します。</p>
       <ul class="about-list">
         <li><a href="personal.html">VX PERSONAL｜サッカーのパーソナル指導（受付中）</a></li>
-        <li><a href="gym.html">VX GYM｜キッズからアスリートまでのジム（東京・西麻布／2027年1月オープン予定）</a></li>
+        <li><a href="gym.html">VX GYM｜キッズからアスリートまでのジム（東京・西麻布／2027年2月オープン予定）</a></li>
         <li><a href="soccer.html">VX SOCCER｜U-12・U-9の新しいサッカーチーム（メンバー募集中）</a></li>
         <li><a href="apparel.html">VX APPAREL｜普段着にもなるアパレル（予約受付中）</a></li>
       </ul>
