@@ -80,7 +80,7 @@ if (upd) {
 // サイトマップに全ページが載っているか
 const sitemap = existsSync(join(ROOT, 'sitemap.xml')) ? readFileSync(join(ROOT, 'sitemap.xml'), 'utf8') : '';
 for (const p of ALL.filter((x) => x !== '404.html')) {
-  const loc = 'https://ippey0320.github.io' + BASE_PATH + p.replace(/(^|\/)index\.html$/, '$1');
+  const loc = 'https://vx-sports.com/' + p.replace(/(^|\/)index\.html$/, '$1');
   if (!sitemap.includes(`<loc>${loc}</loc>`)) add('注意', 'sitemap.xml', `サイトマップに載っていません：${loc}`);
 }
 
