@@ -70,6 +70,8 @@ p.lead{font-family:'Noto Sans JP';font-weight:500;font-size:34px;line-height:1.7
 .price span{font-family:'Noto Sans JP';font-weight:500;font-size:36px}
 .price b{font-stretch:112%;font-weight:600;font-size:52px}
 .price.hl b{color:${NEON}}
+.voices{margin-top:48px;display:grid;gap:26px}
+.voices blockquote{font-family:'Noto Sans JP';font-weight:500;font-size:33px;line-height:1.7;letter-spacing:.03em;color:#ececef;padding:4px 0 4px 34px;border-left:4px solid ${NEON}}
 `;
 
 const page = (n, total, inner, { photo, pos, color, whole, note } = {}) => `
@@ -116,6 +118,7 @@ function fromSpec(spec) {
     if (sl.type === 'cover' || sl.type === 'photo') return page(n, t, `${sl.bigLogo ? `<img src="${asset('logo.svg')}" style="position:absolute;left:72px;top:300px;width:560px;opacity:.95">` : ''}<div class="body">${k}<h1>${esc(sl.title)}</h1><div class="bar"></div>${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}</div>`, sl.photo ? { photo: asset(sl.photo), pos: sl.pos, color: sl.color, note: sl.note } : {});
     if (sl.type === 'shot') return page(n, t, `<div class="below">${k}<h2>${esc(sl.title)}</h2>${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}</div>`, { photo: asset(sl.photo), whole: true }); // 画面の写真を上に、文字を下に
     if (sl.type === 'list') return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2><div class="list">${(sl.items || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${sl.small ? `<p class="small">${esc(sl.small)}</p>` : ''}</div>`);
+    if (sl.type === 'voice') return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2><div class="voices">${(sl.quotes || []).map((q) => `<blockquote>${esc(q)}</blockquote>`).join('')}</div>${sl.small ? `<p class="small">${esc(sl.small)}</p>` : ''}</div>`); // 保護者の方の言葉（そのまま・名前なし）
     if (sl.type === 'cta') return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2><div class="cta"><p>${esc(sl.cta || CTA_LINE)}</p>${sl.small ? `<small>${esc(sl.small)}</small>` : ''}</div></div>`);
     return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2>${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}${sl.small ? `<p class="small">${esc(sl.small)}</p>` : ''}</div>`);
   });
