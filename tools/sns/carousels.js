@@ -15,6 +15,10 @@ const LOGO = asset('logo.svg');
 const NEON = '#d4ff2a';
 let THEME = ''; // 台本に "theme":"gym" で VX GYM 用（写真はカラー・下の文字は @vx.gym.official）
 let NOPAGE = false; // 台本に "pageNumbers": false でページ番号（01 / 07）を消す
+// 11/28 画像の決まり：台本に "label":"SPORTS ACADEMY"／"PERSONAL"／"GYM" で左上を「VXロゴ｜ラベル」＋短い線に（線の色：白／#d4746c／#d4ff2a）
+// "jpFont":"zen" で日本語を Zen Kaku Gothic New（サイトと同じ。見出しBold・本文Medium）に（12/7 追加）
+let LABEL = null;
+let JPZEN = false;
 
 function fontCss() {
   let css = '';
@@ -25,6 +29,7 @@ function fontCss() {
   };
   add('@fontsource-variable/archivo', 'wdth.css', 'Archivo');
   for (const w of [400, 500, 700]) add('@fontsource/noto-sans-jp', `${w}.css`);
+  if (JPZEN) for (const w of [500, 700]) add('@fontsource/zen-kaku-gothic-new', `${w}.css`);
   return css;
 }
 
@@ -74,9 +79,11 @@ p.lead{font-family:'Noto Sans JP';font-weight:500;font-size:34px;line-height:1.7
 .voices blockquote{font-family:'Noto Sans JP';font-weight:500;font-size:33px;line-height:1.7;letter-spacing:.03em;color:#ececef;padding:4px 0 4px 34px;border-left:4px solid ${NEON}}
 `;
 
+const ZEN_CSS = `h1,h2,.list span,.cta p{font-family:'Zen Kaku Gothic New'!important;font-weight:700}p.lead,.small,.cta small,.voices blockquote,.price span,.metric span{font-family:'Zen Kaku Gothic New'!important;font-weight:500}`;
+const LABEL_CSS = `.top.lb{justify-content:flex-start;top:72px}.top.lb img{height:32px}.top.lb i{width:2px;height:30px;background:#8d8d95;margin:0 20px}.top.lb span{font-stretch:125%;font-weight:500;font-size:24px;letter-spacing:.22em;color:#fff}.top.lb u{position:absolute;left:0;top:58px;width:52px;height:3px}`;
 const page = (n, total, inner, { photo, pos, color, whole, note } = {}) => `
 ${photo && whole ? `<img class="whole" src="${photo}">` : ''}${photo && !whole ? `<div class="photo" style="background-image:url(${photo});background-position:${pos || 'center'}${color || THEME === 'gym' || THEME === 'apparel' ? ';filter:none' : ''}"></div><div class="shade"></div>` : ''}${note ? `<div style="position:absolute;right:72px;top:118px;z-index:6;font-family:'Noto Sans JP';font-size:22px;color:#e6e6ea;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:6px">${note}</div>` : ''}
-<div class="top"><img src="${LOGO}">${NOPAGE ? '' : `<span>${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`}</div>
+${LABEL ? `<div class="top lb"><img src="${LOGO}"><i></i><span>${LABEL}</span><u style="background:${{ 'PERSONAL': '#d4746c', 'GYM': NEON }[LABEL] || '#fff'}"></u></div>` : `<div class="top"><img src="${LOGO}">${NOPAGE ? '' : `<span>${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>`}</div>`}
 ${inner}
 ${THEME === 'apparel' ? '<style>.bar{background:#fff!important}.cta{border-color:#fff!important}</style>' : ''}<div class="foot">${THEME === 'gym' ? '<span>VX GYM｜NISHI-AZABU</span><span>@vx.gym.official</span>' : THEME === 'apparel' ? '<span>THE PRO PERSPECTIVE.</span><span>@vx.apparel.official</span>' : '<span>VX SPORTS ACADEMY</span><span>@vx_sports_academy</span>'}</div>`;
 
@@ -116,6 +123,7 @@ function fromSpec(spec) {
   return spec.slides.map((sl) => (n, t) => {
     const k = sl.kicker ? `<p class="kicker">${esc(sl.kicker)}</p>` : '';
     if (sl.type === 'cover' || sl.type === 'photo') return page(n, t, `${sl.bigLogo ? `<img src="${asset('logo.svg')}" style="position:absolute;left:72px;top:300px;width:560px;opacity:.95">` : ''}<div class="body">${k}<h1>${esc(sl.title)}</h1><div class="bar"></div>${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}</div>`, sl.photo ? { photo: asset(sl.photo), pos: sl.pos, color: sl.color, note: sl.note } : {});
+    if (sl.type === 'plain') return `<div class="photo" style="background-image:url(${asset(sl.photo)});background-position:${sl.pos || 'center'};filter:none"></div>`; // On基準：写真だけ（文字・ロゴなし。情報はキャプションへ）
     if (sl.type === 'shot') return page(n, t, `<div class="below">${k}<h2>${esc(sl.title)}</h2>${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}</div>`, { photo: asset(sl.photo), whole: true }); // 画面の写真を上に、文字を下に
     if (sl.type === 'list') return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2><div class="list">${(sl.items || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${sl.small ? `<p class="small">${esc(sl.small)}</p>` : ''}</div>`);
     if (sl.type === 'voice') return page(n, t, `<div class="mid">${k}<h2>${esc(sl.title)}</h2><div class="voices">${(sl.quotes || []).map((q) => `<blockquote>${esc(q)}</blockquote>`).join('')}</div>${sl.small ? `<p class="small">${esc(sl.small)}</p>` : ''}</div>`); // 保護者の方の言葉（そのまま・名前なし）
@@ -130,6 +138,8 @@ if (specIdx > 0) {
   SETS[spec.name] = fromSpec(spec);
   NOPAGE = spec.pageNumbers === false;
   THEME = spec.theme || '';
+  LABEL = spec.label || null;
+  JPZEN = spec.jpFont === 'zen';
   ONLY.length = 0;
 }
 
@@ -142,7 +152,7 @@ if (specIdx > 0) {
   for (const [name, slides] of Object.entries(SETS)) {
     if (ONLY.length && !ONLY.includes(name)) continue;
     for (let i = 0; i < slides.length; i++) {
-      await p.setContent(`<html><head><style>${css}${BASE_CSS}</style></head><body>${slides[i](i + 1, slides.length)}</body></html>`, { waitUntil: 'load' });
+      await p.setContent(`<html><head><style>${css}${BASE_CSS}${JPZEN ? ZEN_CSS : ''}${LABEL ? LABEL_CSS : ''}${LABEL === 'PERSONAL' ? '.bar{background:#d4746c}' : ''}</style></head><body>${slides[i](i + 1, slides.length)}</body></html>`, { waitUntil: 'load' });
       await p.evaluate(() => document.fonts.ready);
       const file = path.join(OUT, `${name}-${String(i + 1).padStart(2, '0')}.jpg`);
       await p.screenshot({ path: file, type: 'jpeg', quality: 92 });

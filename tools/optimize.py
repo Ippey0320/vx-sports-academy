@@ -67,6 +67,8 @@ for f in PAGES:
         s = s.replace('<h3>PRE-ORDER</h3>', '<h2>PRE-ORDER</h2>')
     # ページで最初に見える写真はすぐ読み込む
     if f in ('gym.html', 'apparel.html'):
+        # 組み立てのたびに1枚ずつ増えていたので、いったん全部 lazy に戻してから最初の1枚だけにする（12/7）
+        s = re.sub(r'(<img [^>]*?) fetchpriority="high"', r'\1 loading="lazy"', s)
         s = re.sub(r'(<img (?:class="[^"]*" )?src="assets/[^"]+\.webp"[^>]*?) loading="lazy"', r'\1 fetchpriority="high"', s, count=1)
     # トップの背景写真を先に読み込む
     if f == 'index.html' and 'rel="preload" as="image"' not in s:
