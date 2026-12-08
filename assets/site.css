@@ -842,3 +842,20 @@ footer img[src$="logo.svg"] { filter: none; }
 .gym { background: #ffffff; }
 .note-box { background: #f6f6f6; }
 .hero2-h em { color: #d4ff2a; }
+
+/* ===== トップの一番上（12/8：英語コピーをやめて理念を日本語で。On のように写真が主役・左寄せ）
+   写真は今は指導の写真。12/14〜17の合宿でVXの練習写真（アパレル着用）を撮ったら差し替える ===== */
+.hx { position: relative; min-height: min(86svh, 740px); display: grid; align-items: end; color: #fff; overflow: hidden; background: #2a2a2c; }
+.hx-bg { position: absolute; inset: 0; background: url(personal-coach.webp) 50% 22% / cover no-repeat; filter: grayscale(1) brightness(.92); }
+.hx::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,.66) 100%); }
+.hx-in { position: relative; z-index: 1; padding-block: 0 34px; display: grid; gap: 14px; text-align: left; }
+.hx-tag { font-size: 12px; letter-spacing: .12em; font-weight: 500; opacity: .92; }
+.hx h1 { font-size: min(34px, 8.6vw); line-height: 1.4; font-weight: 700; letter-spacing: .04em; }
+.hx-lead { font-size: 14.5px; line-height: 1.85; opacity: .95; }
+.hx-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.hx-b a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-decoration: none; border-radius: 999px; white-space: nowrap; }
+.hx-b a svg { width: 18px; height: 18px; flex: none; }
+.hx-b a.w { background: #fff; color: #111; }
+.hx-b a.o { border: 1px solid rgba(255,255,255,.85); color: #fff; }
+.hx { min-height: max(520px, calc(100svh - 200px)); }
+.hx-tag { letter-spacing: .08em; }
