@@ -728,3 +728,95 @@ a.product{color:inherit;text-decoration:none}
 .topbar .brand img { height: 22px !important; }
 .topbar .brand span { display: block !important; font-stretch: 100%; font-size: 8px !important; letter-spacing: .26em !important; margin: 0 0 1px; opacity: .9; white-space: nowrap; }
 @media (max-width: 380px) { .topbar .brand { gap: 6px; } .topbar .brand img { height: 18px !important; } .topbar .brand span { font-size: 7px !important; letter-spacing: .18em !important; } }
+
+/* ==========================================================================
+   明るいテーマ（2026-12-08 一平さん：暗すぎるので、白・グレー中心で「高級感があって和やか」に）
+   黒い帯 → あたたかい白（和紙のような生成り）、白い帯 → 白。文字は墨色。
+   ネオンの黄緑 → 落ち着いたオリーブ。主なボタンは墨色。写真のヒーローだけは写真の上に白文字のまま
+   ========================================================================== */
+:root {
+  --ink: #f4f2ed;
+  --ink-2: #ebe8e1;
+  --paper: #ffffff;
+  --line-dark: #ddd9d0;
+  --line-light: #e7e4dd;
+  --text-on-ink: #1c1c1e;
+  --sub-on-ink: #6b6964;
+  --text-on-paper: #1c1c1e;
+  --sub-on-paper: #6b6964;
+  --neon: #6a7442;
+  --sumi: #1f1f21;
+  --cta: #1f1f21; --cta-press: #3a3a3d; --cta-ink: #ffffff;
+  color-scheme: light;
+}
+html { background: #e8e6e0; }
+body { box-shadow: 0 0 0 1px #dcd8cf, 0 20px 60px rgba(40,36,28,.06); }
+::selection { background: #e3dfd3; }
+
+/* ロゴ（白い原版）を墨色に。写真の上だけは白のまま */
+img[src$="logo.svg"] { filter: invert(1) brightness(.12); }
+.hero2 img[src$="logo.svg"] { filter: none; }
+
+/* ボタン */
+.on-paper .btn-solid { background: var(--sumi); color: #fff; border-color: var(--sumi); }
+.on-paper .btn-solid:hover { background: transparent; color: var(--sumi); }
+.on-paper .btn-line:hover, .on-paper .btn-ig:hover { background: var(--sumi); color: #fff; }
+.on-paper a.btn[href*="lin.ee"]:not(.btn-neon) { background: var(--sumi) !important; border-color: var(--sumi) !important; color: #fff !important; }
+.on-paper a.btn[href*="lin.ee"]:not(.btn-neon):hover { background: #3a3a3d !important; }
+.btn-neon { background: var(--sumi); color: #fff; border-color: var(--sumi) !important; }
+.cta-bar { background: rgba(244,242,237,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.cta-bar .p { background: var(--sumi); color: #fff; }
+.on-paper .status.fill { color: var(--sumi); border-color: var(--sumi); }
+.flow, .metrics { border-top-color: var(--sumi); }
+.note-box { border-left-color: var(--sumi); }
+.founder .f-career li::before { background: var(--paper); }
+
+/* 帯・カード */
+.gym { background: radial-gradient(120% 60% at 50% 0%, #eceee4 0%, var(--ink) 60%); }
+.m, .gprice { background: #ffffff; border-color: var(--line-dark); }
+.m-r i { color: #fff; }
+.pcard { background: #ffffff; color: var(--text-on-ink); border: 1px solid var(--line-dark); border-left: 4px solid var(--neon); }
+.svc-card, .svc-card[data-c] { background: #ffffff; color: var(--text-on-ink); }
+.cat { color: var(--text-on-ink); }
+.cat:nth-of-type(odd) { background: #ffffff; }
+.point, .note-box { background: #ffffff; }
+
+/* 白で書いていた文字を墨色に */
+.cat-jump a b, .cat-num, .cat-copy, .about-list a, .founder .f-ja, .founder .f-career .c, .legal-list a,
+.drawer a, .drawer-close, .drawer a.drawer-legal.on { color: var(--text-on-ink); }
+.about-lead, .legal-list dd { color: #45443f; }
+.menu-btn span { background: var(--sumi); }
+
+/* メニュー（左から出る） */
+.drawer { background: #faf9f6; border-color: var(--line-dark); }
+.drawer-bg { background: rgba(30,28,24,.35); }
+.drawer a { border-bottom-color: var(--line-light); }
+.drawer a.on { background: #efede7; }
+.drawer a[data-c="index"], .drawer a.on { border-left-color: var(--sumi) !important; }
+
+/* 写真のヒーロー：下を白い帯へなじませる */
+.hero2 { background: #2a2a2c; }
+.hero2::after { background: linear-gradient(180deg, rgba(20,20,22,.25) 0%, rgba(20,20,22,.45) 50%, rgba(20,20,22,.62) 100%); }
+
+/* 商品ページ */
+.pd-main, .pd-thumbs button { background: #efede8; }
+.pd-thumbs button[aria-pressed="true"] { border-color: var(--sumi); box-shadow: 0 0 0 1px var(--sumi); }
+.pd-swatches .sw-b { border-color: rgba(0,0,0,.15); }
+.pd-swatches input:checked + .sw-b { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sumi); }
+.pd-swatches input:focus-visible + .sw-b { outline-color: var(--sumi); }
+.sw { border-color: rgba(0,0,0,.15); }
+
+/* 明るいテーマ：薄いグレーの文字を読みやすく */
+.m-l em, .pcard p:last-child, .cat-copy, .cat-facts li, .faq-item p, .founder .f-role, .founder .f-stats span, .founder .f-text { color: #55534e; }
+.svc-status { color: #55534e; border-color: var(--line-dark); }
+.faq-item summary { color: var(--text-on-ink); }
+.levels b { color: inherit; }
+/* 写真の上（ヒーロー）は白文字・砂色のアクセント・白いボタン */
+.hero2-h em { color: #e3d8bf; }
+.hero2-lead { color: #e9e7e2; }
+.hero2-btns .svc-more { background: #ffffff; color: var(--sumi); border-color: #ffffff; }
+.cat-jump a .cat-num, .cat-jump a b { color: var(--text-on-ink); }
+.founder .f-msg { color: var(--text-on-ink); }
+.cat-jump a { background: #ffffff !important; color: var(--text-on-ink) !important; border-color: var(--line-dark) !important; }
+.cat-jump a span, .cat-jump a small { color: #6b6964 !important; }
+.cat-jump a b { border-color: var(--line-dark) !important; }
