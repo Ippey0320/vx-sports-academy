@@ -21,6 +21,7 @@ COLORS = [
 
 T = {
     "ja": dict(
+        tabs=("パーソナル","ジム","サッカー","アパレル"),
         lang="ja", html_lang="ja", static="", locale="ja_JP",
         preorder="受注生産 ／ MADE TO ORDER", tax="税込", color="カラー", size="サイズ", qty="数量",
         total="合計（税込）", textlabel="LINEに送る予約内容", btn="コピーしてLINEで予約",
@@ -36,11 +37,12 @@ T = {
         steps=[("色とサイズを選ぶ", "上で選んだ内容が、予約文になります。"), ("LINEで送信", "ボタンを押すとコピーされ、VXのLINEが開きます。"), ("約2〜3週間でお届け", "ご注文を受けてから生産します。お支払い方法はLINEでご案内します。")],
         gallery_hint="写真をタップすると、ほかの角度に切り替わります",
         minus="1つ減らす", plus="1つ増やす",
-        drawer=[("index.html", "HOME", "VX SPORTS ACADEMY"), ("personal.html", "VX PERSONAL", "サッカーのパーソナル指導"), ("gym.html", "VX GYM", "キッズからアスリートまでのジム"), ("soccer.html", "VX SOCCER", "新しいサッカーチーム"), ("apparel.html", "VX APPAREL", "アパレル")],
+        drawer=[("index.html", "ホーム", "VX SPORTS ACADEMY"), ("personal.html", "パーソナル", "サッカーのパーソナル指導"), ("gym.html", "ジム", "キッズからアスリートまでのジム"), ("soccer.html", "サッカー", "新しいサッカーチーム"), ("apparel.html", "アパレル", "ウェア")],
         line_contact="LINEでお問い合わせ", legal="特定商取引法に基づく表記", cta="LINEで予約・お問い合わせ", cta_s="予約",
         home_aria="VX SPORTS ACADEMY トップへ",
     ),
     "en": dict(
+        tabs=("Personal","Gym","Soccer","Apparel"),
         lang="en", html_lang="en", static="en", locale="en_US",
         preorder="Made to Order ／ MADE TO ORDER", tax="incl. tax", color="Color", size="Size", qty="Quantity",
         total="Total (incl. tax)", textlabel="Order details to send on LINE", btn="Copy & Order on LINE",
@@ -61,6 +63,7 @@ T = {
         home_aria="VX SPORTS ACADEMY home",
     ),
     "zh": dict(
+        tabs=("私教","健身房","足球","服饰"),
         lang="zh", html_lang="zh-Hans", static="zh", locale="zh_CN",
         preorder="接单生产 ／ MADE TO ORDER", tax="含税", color="颜色", size="尺码", qty="数量",
         total="合计（含税）", textlabel="发送到LINE的预订内容", btn="复制并通过LINE预订",
@@ -313,10 +316,10 @@ def page(item, L):
       {lang_btns}
     </div></div>
     <nav class="tabs" aria-label="VX">
-      <a href="personal.html" data-c="personal">PERSONAL</a>
-      <a href="gym.html" data-c="gym">GYM</a>
-      <a href="soccer.html" data-c="soccer">SOCCER</a>
-      <a class="main" href="apparel.html" data-c="apparel">APPAREL</a>
+      <a href="personal.html" data-c="personal">{esc(t['tabs'][0])}</a>
+      <a href="gym.html" data-c="gym">{esc(t['tabs'][1])}</a>
+      <a href="soccer.html" data-c="soccer">{esc(t['tabs'][2])}</a>
+      <a class="main" href="apparel.html" data-c="apparel">{esc(t['tabs'][3])}</a>
     </nav>
   </div>
 </header>

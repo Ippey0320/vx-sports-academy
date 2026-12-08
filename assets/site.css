@@ -859,3 +859,9 @@ footer img[src$="logo.svg"] { filter: none; }
 .hx-b a.o { border: 1px solid rgba(255,255,255,.85); color: #fff; }
 .hx { min-height: max(520px, calc(100svh - 200px)); }
 .hx-tag { letter-spacing: .08em; }
+
+/* メニューは日本語（12/8）。英語・中国語は上の言語ボタンで切り替え */
+.tabs a { font-family: var(--body); font-stretch: 100%; font-size: 13px; letter-spacing: .08em; font-weight: 500; }
+.drawer a b { font-family: var(--body); font-stretch: 100%; letter-spacing: .08em; }
+.cat-jump a strong { font-family: var(--body); font-stretch: 100%; font-size: 14px; letter-spacing: .06em; }
+.cat-jump a span { white-space: normal !important; line-height: 1.4; }
