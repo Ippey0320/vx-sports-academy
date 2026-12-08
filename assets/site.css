@@ -820,3 +820,25 @@ img[src$="logo.svg"] { filter: invert(1) brightness(.12); }
 .cat-jump a { background: #ffffff !important; color: var(--text-on-ink) !important; border-color: var(--line-dark) !important; }
 .cat-jump a span, .cat-jump a small { color: #6b6964 !important; }
 .cat-jump a b { border-color: var(--line-dark) !important; }
+
+/* ===== 12/8 一平さんが選んだ案C：上（ヘッダー）と下（申込みバー・フッター）は黒、中身は白とグレーの交互。VXの黄緑はボタンと印だけ。カードには薄い影（案Bから） ===== */
+:root{--ink:#ffffff;--ink-2:#f2f2f2;--paper:#f2f2f2;--line-dark:#d4d4d4;--line-light:#dcdcdc;--text-on-ink:#0b0b0c;--sub-on-ink:#3d3d40;--text-on-paper:#0b0b0c;--sub-on-paper:#3d3d40;--neon:#0b0b0c;--sumi:#0b0b0c}
+.cat:nth-of-type(odd){background:#f2f2f2}.m-l em,.pcard p:last-child,.cat-copy,.cat-facts li,.faq-item p,.founder .f-role,.founder .f-stats span,.founder .f-text,.about-lead,.legal-list dd{color:#3d3d40}
+body::before,.site-header{background:#0b0b0c!important;border-color:#0b0b0c!important}
+.site-header img[src$="logo.svg"]{filter:none!important}.site-header .brand span{color:#fff}
+.site-header .tabs a{color:#c9c9cf;border-color:#3a3a3e}.site-header .tabs a.main,.site-header .tabs a[aria-current]{color:#fff;border-color:#fff}
+.site-header .menu-btn{border-color:#3a3a3e}.site-header .menu-btn span{background:#fff}
+.site-header .lang button{color:#c9c9cf;border-color:#3a3a3e}.site-header .lang button[aria-pressed="true"]{background:#fff;color:#0b0b0c;border-color:#fff}
+.status{color:#0b0b0c!important;background:#d4ff2a!important;border-color:#d4ff2a!important}
+.cta-bar{background:#0b0b0c!important}.cta-bar .p,.cta-bar a{background:#d4ff2a!important;color:#0b0b0c!important;border-color:#d4ff2a!important}
+footer,.site-footer{background:#0b0b0c;color:#fff}
+footer { background: #0b0b0c; color: #fff; }
+footer .wrap { color: #b9b9bf; border-top-color: #0b0b0c; }
+footer .en, footer a, footer .f-legal { color: #fff; }
+footer img[src$="logo.svg"] { filter: none; }
+.cat-jump a, .m, .gprice, .pcard, .point, .svc-card { box-shadow: 0 2px 12px rgba(0,0,0,.07); border-color: #e2e2e2 !important; }
+.svc-status, .status { color: #0b0b0c !important; background: #d4ff2a !important; border-color: #d4ff2a !important; }
+.svc-status i, .status i, .svc-status::before { background: #0b0b0c !important; }
+.gym { background: #ffffff; }
+.note-box { background: #f6f6f6; }
+.hero2-h em { color: #d4ff2a; }
