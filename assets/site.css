@@ -884,3 +884,9 @@ footer img[src$="logo.svg"] { filter: none; }
 .drawer .drawer-line { font-family: "Noto Sans JP", sans-serif; letter-spacing: .04em !important; font-size: 16px; }
 .tabs a { font-family: "Noto Sans JP", "Hiragino Sans", sans-serif !important; font-weight: 700; letter-spacing: .02em !important; font-size: 13px; color: #d9d9de; }
 .cat-jump a strong { font-family: "Noto Sans JP", sans-serif !important; font-weight: 700; letter-spacing: .02em !important; font-size: 15px; }
+mark.hl { background: linear-gradient(transparent 58%, #d4ff2a 58%) !important; color: inherit !important; }
+
+/* 色見本：選んだ黒でも丸が見えるように */
+.chips input:checked + span .sw, .opt input:checked + span .sw { box-shadow: 0 0 0 1.5px #fff; }
+.neon-badge { font-family: "Noto Sans JP", sans-serif !important; letter-spacing: .06em !important; font-weight: 700; }
+input:checked + span .sw { box-shadow: 0 0 0 1.5px #fff; border-color: #fff !important; }

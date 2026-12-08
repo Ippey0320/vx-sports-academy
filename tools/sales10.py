@@ -163,8 +163,8 @@ apparel_vs = vs(t("よくあるスポーツウェア", "Typical sportswear", "�
     (t("デザイン", "Design", "设计"), t("いかにも運動用", "Looks like gym kit", "一看就是运动服"), t("普段着として着られる", "Wearable as everyday clothes", "可以当日常服穿")),
     (t("機能", "Function", "机能"), t("運動のときだけ", "Only for workouts", "只在运动时"), t("4方向ストレッチ・速乾・撥水を毎日に", "Four-way stretch, quick-dry and water-repellent, every day", "四向弹力・速干・防泼水，天天都能用")),
     (t("着る場面", "When you wear it", "穿着场合"), t("トレーニングだけ", "Training only", "仅限训练"), t("トレーニングも、街も", "Training and the street", "训练、街头都可以"))])
-apparel_trust = now(t("THE PRO PERSPECTIVE.", "THE PRO PERSPECTIVE.", "THE PRO PERSPECTIVE."),
-    t("ジムから、着替えずにそのまま街へ。", "From the gym to the street, no change needed.", "从健身房出来，不用换衣服，直接上街。"), kicker="VX APPAREL")
+apparel_trust = now(t("ジムから、そのまま街へ。", "From the gym, straight to the street.", "从健身房，直接上街。"),
+    t("練習のあとも着替えずに過ごせる、軽くて乾きやすいウェア。", "Light, quick-drying wear you can keep on after training.", "轻量速干，训练后不用换衣服。"), kicker="VX APPAREL")
 apparel_now = now(t("受注生産で、約2〜3週間でお届け。", "Made to order. Delivered in about 2–3 weeks.", "接单生产，约2〜3周送达。"),
                   t("ご注文を受けてから、1着ずつ生産します。お支払い方法はLINEでご案内します。", "We make each piece after you order. We’ll explain payment on LINE.", "接单后逐件生产。付款方式将通过LINE告知。"))
 apparel_start = steps(START_T, [
