@@ -890,3 +890,6 @@ mark.hl { background: linear-gradient(transparent 58%, #d4ff2a 58%) !important; 
 .chips input:checked + span .sw, .opt input:checked + span .sw { box-shadow: 0 0 0 1.5px #fff; }
 .neon-badge { font-family: "Noto Sans JP", sans-serif !important; letter-spacing: .06em !important; font-weight: 700; }
 input:checked + span .sw { box-shadow: 0 0 0 1.5px #fff; border-color: #fff !important; }
+
+/* ジムの写真の注記：白地でも読める濃さに（12/14 自動点検） */
+.gym-photo figcaption { color: #5f5f66; }
