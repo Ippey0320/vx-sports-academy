@@ -38,7 +38,7 @@ T = {
         gallery_hint="写真をタップすると、ほかの角度に切り替わります",
         minus="1つ減らす", plus="1つ増やす",
         drawer=[("index.html", "ホーム", "VX SPORTS ACADEMY"), ("personal.html", "パーソナル", "サッカーのパーソナル指導"), ("gym.html", "ジム", "キッズからアスリートまでのジム"), ("soccer.html", "サッカー", "新しいサッカーチーム"), ("apparel.html", "アパレル", "ウェア")],
-        line_contact="LINEでお問い合わせ", legal="特定商取引法に基づく表記", cta="LINEで予約・お問い合わせ", cta_s="予約",
+        line_contact="LINEでお問い合わせ", legal="特定商取引法に基づく表記", cta="予約販売で注文する", cta_s="予約",
         home_aria="VX SPORTS ACADEMY トップへ",
     ),
     "en": dict(
@@ -59,7 +59,7 @@ T = {
         gallery_hint="Tap a photo to see another angle",
         minus="One less", plus="One more",
         drawer=[("index.html", "HOME", "VX SPORTS ACADEMY"), ("personal.html", "VX PERSONAL", "Personal football coaching"), ("gym.html", "VX GYM", "Gym for kids to athletes, any age"), ("soccer.html", "VX SOCCER", "A new football team"), ("apparel.html", "VX APPAREL", "Apparel")],
-        line_contact="Contact us on LINE", legal="Legal notice (Specified Commercial Transactions Act)", cta="Order / ask on LINE", cta_s="Order",
+        line_contact="Contact us on LINE", legal="Legal notice (Specified Commercial Transactions Act)", cta="Pre-order now", cta_s="Order",
         home_aria="VX SPORTS ACADEMY home",
     ),
     "zh": dict(
@@ -80,7 +80,7 @@ T = {
         gallery_hint="点击照片可切换其他角度",
         minus="减少1件", plus="增加1件",
         drawer=[("index.html", "HOME", "VX SPORTS ACADEMY"), ("personal.html", "VX PERSONAL", "足球私教指导"), ("gym.html", "VX GYM", "儿童到运动员健身房（不限年龄）"), ("soccer.html", "VX SOCCER", "全新的足球队"), ("apparel.html", "VX APPAREL", "服饰")],
-        line_contact="通过LINE咨询", legal="特定商交易法相关标示", cta="通过LINE预订・咨询", cta_s="预订",
+        line_contact="通过LINE咨询", legal="特定商交易法相关标示", cta="预订购买", cta_s="预订",
         home_aria="返回VX SPORTS ACADEMY首页",
     ),
 }
@@ -399,8 +399,7 @@ def page(item, L):
 </footer>
 
 <div class="cta-bar">
-  <a class="p" href="{LINE}" target="_blank" rel="noopener">{LINE_SVG}{esc(t['cta'])}</a>
-  <a class="s" href="#order-form">{esc(t['cta_s'])}</a>
+  <a class="p" href="#order-form">{esc(t['cta'])}</a>
 </div>
 {js}
 <script src="{p}assets/i18n.js?v={V}"></script>
