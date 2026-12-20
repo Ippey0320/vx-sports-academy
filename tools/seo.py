@@ -18,8 +18,8 @@ ORG = {
                 'description': '元プロサッカー選手（MF）。U-18ロシア代表。スパルタク・モスクワ、横浜F・マリノス、大宮アルディージャ、柏レイソル、アルビレックス新潟でプレー。Jリーグ通算95試合11ゴール9アシスト（J1・J2リーグ戦）。',
                 'image': BASE + 'assets/founder.jpg', 'sameAs': ['https://en.wikipedia.org/wiki/Ippey_Shinozuka']},
     'sameAs': [IG, 'https://www.instagram.com/vx.gym.official/', 'https://www.instagram.com/vx.apparel.official/', 'https://x.com/vxsportsacademy'],
-    'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer service', 'url': LINE, 'availableLanguage': ['ja']},
-                     {'@type': 'ContactPoint', 'contactType': 'sponsorship', 'url': IG, 'availableLanguage': ['ja']}],
+    'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer service', 'url': LINE, 'email': 'info@vx-sports.com', 'availableLanguage': ['ja']},
+                     {'@type': 'ContactPoint', 'contactType': 'sponsorship', 'url': IG, 'email': 'info@vx-sports.com', 'availableLanguage': ['ja']}],
 }
 JPY = lambda p, name, extra=None: dict({'@type': 'Offer', 'name': name, 'price': str(p), 'priceCurrency': 'JPY'}, **(extra or {}))
 
@@ -34,8 +34,8 @@ PAGES = {
    ('代表はどんな人ですか？', '代表のシノヅカイッペイは元プロサッカー選手（MF）です。U-18ロシア代表、スパルタク・モスクワ（ロシア）を経て、横浜F・マリノス、大宮アルディージャ、柏レイソル、アルビレックス新潟でプレーしました。Jリーグ通算95試合11ゴール9アシスト（J1・J2リーグ戦）です。'),
    ('どこにありますか？', 'VX GYMは東京・西麻布に2027年2月オープン予定です。VX PERSONALは東京・神奈川・千葉・埼玉で対応しています。'),
    ('今申し込めるサービスは？', 'VX PERSONAL（初回体験 ¥5,500・税込）は受付中です。VX GYMは先行予約、VX SOCCERはU-12・U-9のメンバーを募集中、VX APPARELは予約注文を受け付けています。'),
-   ('スポンサー・協賛の依頼はどこからできますか？', 'LINE公式アカウント、またはInstagram（@vx_sports_academy）のDMからお送りください。'),
-   ('問い合わせ方法は？', 'LINE公式アカウントから、メッセージでお問い合わせください。最新情報はInstagram（@vx_sports_academy）でもお知らせしています。'),
+   ('スポンサー・協賛の依頼はどこからできますか？', 'LINE公式アカウント、Instagram（@vx_sports_academy）のDM、またはメール（info@vx-sports.com）からお送りください。'),
+   ('問い合わせ方法は？', 'LINE公式アカウントからのメッセージ、またはメール（info@vx-sports.com）でお問い合わせください。最新情報はInstagram（@vx_sports_academy）でもお知らせしています。'),
   ]),
  'personal': dict(
   path='personal.html', title='キッズからアスリートまで、サッカーのパーソナルトレーニング｜VX PERSONAL',
@@ -121,7 +121,7 @@ PAGES = {
 # ---- 英語・中国語（言語切替用） ----
 TR = {
  'スポンサー・協賛の依頼はどこからできますか？': ('How can I propose a sponsorship or partnership?', '如何提出赞助・合作请求？'),
- 'LINE公式アカウント、またはInstagram（@vx_sports_academy）のDMからお送りください。': ('Message us on our official LINE account or by Instagram DM (@vx_sports_academy).', '请通过LINE官方账号或Instagram（@vx_sports_academy）私信联系。'),
+ 'LINE公式アカウント、Instagram（@vx_sports_academy）のDM、またはメール（info@vx-sports.com）からお送りください。': ('Message us on our official LINE account, by Instagram DM (@vx_sports_academy) or by email (info@vx-sports.com).', '请通过LINE官方账号、Instagram（@vx_sports_academy）私信或邮件（info@vx-sports.com）联系。'),
  'VX SPORTS ACADEMY 代表': ('Founder, VX SPORTS ACADEMY', 'VX SPORTS ACADEMY 代表'),
  '代表 シノヅカイッペイ': ('Founder: Ippey Shinozuka', '代表 Ippey Shinozuka'),
  'シノヅカイッペイ': ('Ippey Shinozuka', 'Ippey Shinozuka'),
@@ -166,7 +166,7 @@ TR = {
  '今申し込めるサービスは？': ('What can I sign up for now?', '现在可以报名哪些服务？'),
  'VX PERSONAL（初回体験 ¥5,500・税込）は受付中です。VX GYMは先行予約、VX SOCCERはU-12・U-9のメンバーを募集中、VX APPARELは予約注文を受け付けています。': ('VX PERSONAL is open (trial session ¥5,500 incl. tax). VX GYM is taking early registrations, VX SOCCER is recruiting U-12 and U-9 players, and VX APPAREL is taking pre-orders.', 'VX PERSONAL正在接受报名（首次体验 ¥5,500，含税）。VX GYM接受预约登记，VX SOCCER正在招募U-12・U-9成员，VX APPAREL接受预订。'),
  '問い合わせ方法は？': ('How do I contact you?', '如何咨询？'),
- 'LINE公式アカウントから、メッセージでお問い合わせください。最新情報はInstagram（@vx_sports_academy）でもお知らせしています。': ('Message us on our official LINE account. News is also posted on Instagram (@vx_sports_academy).', '请通过LINE官方账号发送消息咨询。最新信息也会在Instagram（@vx_sports_academy）发布。'),
+ 'LINE公式アカウントからのメッセージ、またはメール（info@vx-sports.com）でお問い合わせください。最新情報はInstagram（@vx_sports_academy）でもお知らせしています。': ('Message us on our official LINE account or email info@vx-sports.com. News is also posted on Instagram (@vx_sports_academy).', '请通过LINE官方账号发送消息或发送邮件（info@vx-sports.com）咨询。最新信息也会在Instagram（@vx_sports_academy）发布。'),
  # personal
  'VX PERSONALでは何を教えてもらえますか？': ('What does VX PERSONAL teach?', 'VX PERSONAL教什么？'),
  '身体能力（スピード・アジリティ・パワー・体幹）と、止める・蹴るの基礎から上級スキルまでのサッカーの技術を、マンツーマンで指導します。': ('One-on-one coaching in athleticism (speed, agility, power, core) and football skill, from first touch and passing basics to advanced skills.', '一对一指导身体素质（速度、敏捷、力量、核心）以及从停球、踢球基础到高级技巧的足球技术。'),

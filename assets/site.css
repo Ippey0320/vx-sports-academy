@@ -893,3 +893,9 @@ input:checked + span .sw { box-shadow: 0 0 0 1.5px #fff; border-color: #fff !imp
 
 /* ジムの写真の注記：白地でも読める濃さに（12/14 自動点検） */
 .gym-photo figcaption { color: #5f5f66; }
+
+/* EMAIL 12/20：メールでの連絡先（お問い合わせ・協賛・フッター） */
+.c-card.c-mail strong .addr { min-width: 0; overflow-wrap: anywhere; letter-spacing: .02em; }
+.c-card .sp-links a.sp-mail { grid-column: 1 / -1; font-family: inherit; font-weight: 500; letter-spacing: .04em; text-transform: none; overflow-wrap: anywhere; padding-inline: 8px; }
+footer .f-mail { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; justify-self: start; color: #fff; font-size: 14px; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+footer .f-mail svg { width: 18px; height: 18px; flex: none; }

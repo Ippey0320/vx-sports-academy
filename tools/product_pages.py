@@ -392,6 +392,7 @@ def page(item, L):
 <footer>
   <div class="wrap">
     <span class="en">VX SPORTS ACADEMY</span>
+    <a class="f-mail" href="mailto:info@vx-sports.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@vx-sports.com</a>
     <a class="f-legal" href="{p}tokushoho.html">{esc(t['legal'])}</a>
     <span>© 2026 VX SPORTS ACADEMY</span>
   </div>
