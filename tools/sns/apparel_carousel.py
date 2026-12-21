@@ -4,6 +4,7 @@
 # {"name":"tee","kicker":"VX T-SHIRT","title":"VX T-SHIRT","lead":"6色。","grid":"tee-back",
 #  "slides":["set-front_ink-black","tee-back_ink-black",...,"detail-fabric"],
 #  "end":{"kicker":"MADE TO ORDER","title":"受注生産でお届け。","rows":[["Tシャツ","¥7,700"]],"note":"税込｜ご注文から約2〜3週間でお届け"}}
+# "cover": false にすると表紙（一覧）なしで、1枚目から商品画像を大きく見せる（1色だけの投稿用）。
 # 商品画像（assets/apparel/*.webp・1092×1440）は、そのまま 1080×1440（3:4）にして並べる。
 import json, sys, os
 from PIL import Image, ImageDraw, ImageFont
@@ -65,7 +66,7 @@ def end(e):
 
 if __name__ == '__main__':
     sp = json.load(open(sys.argv[1])); out = sys.argv[2]
-    pages = [cover(sp)] + [prod(n) for n in sp['slides']] + ([end(sp['end'])] if sp.get('end') else [])
+    pages = ([cover(sp)] if sp.get('cover', True) else []) + [prod(n) for n in sp['slides']] + ([end(sp['end'])] if sp.get('end') else [])
     for i, p in enumerate(pages, 1):
         p.save(os.path.join(out, f"{sp['name']}-{i:02d}.jpg"), quality=92)
     print(f"{sp['name']}: {len(pages)}枚")
